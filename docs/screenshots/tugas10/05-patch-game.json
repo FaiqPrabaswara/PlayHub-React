@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-11-21T18:23:30.130Z",
+  "request": {
+    "method": "PATCH",
+    "url": "http://localhost:3001/games/7",
+    "body": {
+      "genre": "RPG Testing"
+    }
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "allowOrigin": "http://localhost:5173",
+    "body": {
+      "id": 7,
+      "nama": "Game Testing Tugas 10",
+      "genre": "RPG Testing",
+      "platform": "PC",
+      "developer": "Testing Pengweb",
+      "tahunRilis": 2026,
+      "sudahDimainkan": false
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-11-21T18:23:27.505Z",
+  "checks": [
+    "PostgreSQL playhub_db terhubung; data awal 6 game: Minecraft, Valorant, Elden Ring, Stardew Valley, Hollow Knight, Terraria",
+    "Backend NestJS berhasil dijalankan pada port 3001",
+    "GET /games: HTTP 200, data cocok PostgreSQL, CORS frontend sesuai",
+    "GET /games/:id: HTTP 200 dan data sesuai",
+    "POST: HTTP 201, seluruh field DTO valid; ID aktual 7",
+    "PATCH: HTTP 200; genre berubah menjadi RPG Testing",
+    "Persistensi: proses backend benar-benar direstart; GET HTTP 200 dan query PostgreSQL membuktikan perubahan tetap tersimpan",
+    "DELETE: HTTP 200; GET ulang HTTP 404; PostgreSQL kembali sama persis dengan data awal"
+  ],
+  "firstBackendPid": 13676,
+  "createdId": 7,
+  "restart": {
+    "stoppedPid": 13676,
+    "stoppedAt": "2026-11-21T18:23:30.149Z",
+    "startedPid": 17480,
+    "startedAt": "2026-11-21T18:23:32.339Z"
+  },
+  "success": true,
+  "finishedAt": "2026-11-21T18:23:32.416Z"
+}

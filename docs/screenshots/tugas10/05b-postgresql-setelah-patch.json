@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-11-21T18:23:30.145Z",
+  "sql": "SELECT * FROM games WHERE id = $1;",
+  "parameters": [
+    7
+  ],
+  "rows": [
+    {
+      "id": 7,
+      "nama": "Game Testing Tugas 10",
+      "genre": "RPG Testing",
+      "platform": "PC",
+      "developer": "Testing Pengweb",
+      "tahunRilis": 2026,
+      "sudahDimainkan": false
+    }
+  ]
+}

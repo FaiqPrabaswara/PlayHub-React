@@ -1,0 +1,45 @@
+# Buka dengan ekstensi REST Client VS Code, atau salin request ke Postman.
+# Jalankan berurutan. ID sementara selalu dibaca dari respons tugas10Post.
+# Hasil pengujian sebelumnya (ID 7) sudah dihapus; jangan gunakan ulang ID tersebut.
+@baseUrl = http://localhost:3001
+
+### Semua game (200)
+GET {{baseUrl}}/games
+
+### Satu game utama (pilih ID yang muncul pada GET semua game)
+@existingGameId = 1
+GET {{baseUrl}}/games/{{existingGameId}}
+
+### Tambah game sementara (201) - seluruh field DTO
+# @name tugas10Post
+POST {{baseUrl}}/games
+Content-Type: application/json
+
+{
+  "nama": "Game Testing Tugas 10",
+  "genre": "Adventure",
+  "platform": "PC",
+  "developer": "Testing Pengweb",
+  "tahunRilis": 2026,
+  "sudahDimainkan": false
+}
+
+### Ubah genre (200)
+PATCH {{baseUrl}}/games/{{tugas10Post.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "genre": "RPG Testing"
+}
+
+### RESTART BACKEND dahulu; lalu jalankan GET ini (200, genre tetap RPG Testing)
+GET {{baseUrl}}/games/{{tugas10Post.response.body.$.id}}
+
+### Hanya hapus game sementara hasil POST di atas (200)
+DELETE {{baseUrl}}/games/{{tugas10Post.response.body.$.id}}
+
+### Pastikan sudah tidak ada (404)
+GET {{baseUrl}}/games/{{tugas10Post.response.body.$.id}}
+
+### Pastikan enam game utama tetap ada (200)
+GET {{baseUrl}}/games

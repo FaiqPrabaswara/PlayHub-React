@@ -34,3 +34,15 @@ dist-ssr
 # Test output and compiler cache
 coverage/
 *.tsbuildinfo
+
+# Local automation output and tooling
+playwright-report/
+test-results/
+.agents/
+.claude/
+.windsurf/
+.codex/
+skills-lock.json
+
+# Other build output
+build/

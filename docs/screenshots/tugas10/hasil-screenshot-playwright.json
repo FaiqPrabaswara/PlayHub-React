@@ -1,0 +1,134 @@
+{
+  "capturedAt": "2026-11-21T18:41:56.090Z",
+  "screenshots": [
+    {
+      "filename": "08-frontend-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "url": "http://localhost:5173/",
+      "fullPage": false
+    },
+    {
+      "filename": "08-frontend-desktop-full.png",
+      "width": 1440,
+      "height": 2540,
+      "url": "http://localhost:5173/",
+      "fullPage": true
+    },
+    {
+      "filename": "08-frontend-desktop-daftar-game.png",
+      "width": 1440,
+      "height": 900,
+      "url": "http://localhost:5173/",
+      "fullPage": false
+    },
+    {
+      "filename": "09-frontend-mobile.png",
+      "width": 390,
+      "height": 844,
+      "url": "http://localhost:5173/",
+      "fullPage": false
+    },
+    {
+      "filename": "09-frontend-mobile-full.png",
+      "width": 390,
+      "height": 4381,
+      "url": "http://localhost:5173/",
+      "fullPage": true
+    },
+    {
+      "filename": "09-frontend-mobile-daftar-game.png",
+      "width": 390,
+      "height": 844,
+      "url": "http://localhost:5173/",
+      "fullPage": false
+    },
+    {
+      "filename": "01-database-games.png",
+      "width": 1440,
+      "height": 900,
+      "url": "http://127.0.0.1:1728/01-database-games",
+      "fullPage": true
+    },
+    {
+      "filename": "02-get-all.png",
+      "width": 1440,
+      "height": 1715,
+      "url": "http://127.0.0.1:1728/02-get-all",
+      "fullPage": true
+    },
+    {
+      "filename": "03-get-by-id.png",
+      "width": 1440,
+      "height": 900,
+      "url": "http://127.0.0.1:1728/03-get-by-id",
+      "fullPage": true
+    },
+    {
+      "filename": "04-post-game.png",
+      "width": 1440,
+      "height": 938,
+      "url": "http://127.0.0.1:1728/04-post-game",
+      "fullPage": true
+    },
+    {
+      "filename": "05-patch-game.png",
+      "width": 1440,
+      "height": 900,
+      "url": "http://127.0.0.1:1728/05-patch-game",
+      "fullPage": true
+    },
+    {
+      "filename": "06-persistensi-setelah-restart.png",
+      "width": 1440,
+      "height": 948,
+      "url": "http://127.0.0.1:1728/06-persistensi-setelah-restart",
+      "fullPage": true
+    },
+    {
+      "filename": "07-delete-game.png",
+      "width": 1440,
+      "height": 900,
+      "url": "http://127.0.0.1:1728/07-delete-game",
+      "fullPage": true
+    },
+    {
+      "filename": "07b-get-setelah-delete.png",
+      "width": 1440,
+      "height": 900,
+      "url": "http://127.0.0.1:1728/07b-get-setelah-delete",
+      "fullPage": true
+    }
+  ],
+  "frontend": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "httpStatus": 200,
+      "apiStatus": 200,
+      "gameCount": 6,
+      "pageErrors": [],
+      "horizontalOverflow": false
+    },
+    {
+      "name": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "httpStatus": 200,
+      "apiStatus": 200,
+      "gameCount": 6,
+      "pageErrors": [],
+      "horizontalOverflow": false
+    }
+  ],
+  "databaseMutations": false,
+  "chromium": "159.0.8154.6",
+  "databaseUnchanged": true,
+  "success": true,
+  "finishedAt": "2026-11-21T18:42:06.958Z"
+}

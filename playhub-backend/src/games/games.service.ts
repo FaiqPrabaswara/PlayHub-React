@@ -3,76 +3,26 @@ import {
   NotFoundException,
   ConflictException,
 } from '@nestjs/common';
-import { Game } from './entities/game.entity';
+
+import { PrismaService } from '../prisma/prisma.service';
+import { CreateGameDto } from './dto/create-game.dto';
+import { UpdateGameDto } from './dto/update-game.dto';
 
 @Injectable()
 export class GamesService {
-  private games: Game[] = [
-    {
-      id: 1,
-      nama: 'Minecraft',
-      genre: 'Sandbox',
-      platform: 'PC',
-      developer: 'Mojang Studios',
-      tahunRilis: 2011,
-      sudahDimainkan: true,
-    },
-    {
-      id: 2,
-      nama: 'Valorant',
-      genre: 'FPS',
-      platform: 'PC',
-      developer: 'Riot Games',
-      tahunRilis: 2020,
-      sudahDimainkan: true,
-    },
-    {
-      id: 3,
-      nama: 'Elden Ring',
-      genre: 'Action RPG',
-      platform: 'PC',
-      developer: 'FromSoftware',
-      tahunRilis: 2022,
-      sudahDimainkan: true,
-    },
-    {
-      id: 4,
-      nama: 'Stardew Valley',
-      genre: 'Simulation',
-      platform: 'PC',
-      developer: 'ConcernedApe',
-      tahunRilis: 2016,
-      sudahDimainkan: false,
-    },
-    {
-      id: 5,
-      nama: 'Hollow Knight',
-      genre: 'Metroidvania',
-      platform: 'PC',
-      developer: 'Team Cherry',
-      tahunRilis: 2017,
-      sudahDimainkan: false,
-    },
-    {
-      id: 6,
-      nama: 'Terraria',
-      genre: 'Sandbox',
-      platform: 'PC',
-      developer: 'Re-Logic',
-      tahunRilis: 2011,
-      sudahDimainkan: false,
-    },
-  ];
-  private nextId = 7;
+  constructor(private readonly prisma: PrismaService) {}
 
   // Menampilkan semua game
   findAll() {
-    return this.games;
+    return this.prisma.game.findMany();
   }
 
   // Menampilkan game berdasarkan ID
-  findOne(id: number) {
-    const game = this.games.find((g) => g.id === id);
+  async findOne(id: number) {
+    const game = await this.prisma.game.findUnique({
+      where: { id },
+    });
+
     if (!game) {
       throw new NotFoundException('Game tidak ditemukan');
     }
@@ -81,38 +31,80 @@ export class GamesService {
   }
 
   // Menambahkan game
-  create(data: Omit<Game, 'id'>) {
-    const cekGame = this.games.find(
-      (g) => g.nama.toLowerCase() === data.nama.toLowerCase(),
-    );
+  async create(data: CreateGameDto) {
+    const cekGame = await this.prisma.game.findUnique({
+      where: { nama: data.nama },
+    });
 
     if (cekGame) {
       throw new ConflictException('Nama game sudah ada');
     }
 
-    const game: Game = {
-      id: this.nextId++,
-      ...data,
-    };
+    try {
+      return await this.prisma.game.create({
+        data: data,
+      });
+    } catch (error) {
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('Nama game sudah ada');
+      }
 
-    this.games.push(game);
-    return game;
+      throw error;
+    }
   }
 
-  // Mengubah data game
-  update(id: number, data: Partial<Omit<Game, 'id'>>) {
-    const game = this.findOne(id);
+  // Mengubah game
+  async update(id: number, data: UpdateGameDto) {
+    await this.findOne(id);
 
-    Object.assign(game, data);
-    return game;
+    try {
+      return await this.prisma.game.update({
+        where: { id },
+        data: data,
+      });
+    } catch (error) {
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error
+      ) {
+        if (error.code === 'P2002') {
+          throw new ConflictException('Nama game sudah ada');
+        }
+
+        if (error.code === 'P2025') {
+          throw new NotFoundException('Game tidak ditemukan');
+        }
+      }
+
+      throw error;
+    }
   }
 
   // Menghapus game
-  remove(id: number) {
-    const game = this.findOne(id);
+  async remove(id: number) {
+    await this.findOne(id);
 
-    this.games = this.games.filter((g) => g.id !== id);
+    try {
+      return await this.prisma.game.delete({
+        where: { id },
+      });
+    } catch (error) {
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        error.code === 'P2025'
+      ) {
+        throw new NotFoundException('Game tidak ditemukan');
+      }
 
-    return game;
+      throw error;
+    }
   }
 }

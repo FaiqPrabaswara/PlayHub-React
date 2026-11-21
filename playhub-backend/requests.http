@@ -57,3 +57,89 @@ Content-Type: application/json
   "tahunRilis": 2011,
   "sudahDimainkan": true
 }
+
+### POST - Tambah Minecraft ke PostgreSQL
+POST http://localhost:3001/games
+Content-Type: application/json
+
+{
+  "nama": "Minecraft",
+  "genre": "Sandbox",
+  "platform": "PC",
+  "developer": "Mojang Studios",
+  "tahunRilis": 2011,
+  "sudahDimainkan": true
+}
+
+### Tambah Valorant
+POST http://localhost:3001/games
+Content-Type: application/json
+
+{
+  "nama": "Valorant",
+  "genre": "FPS",
+  "platform": "PC",
+  "developer": "Riot Games",
+  "tahunRilis": 2020,
+  "sudahDimainkan": true
+}
+
+### Tambah Elden Ring
+POST http://localhost:3001/games
+Content-Type: application/json
+
+{
+  "nama": "Elden Ring",
+  "genre": "Action RPG",
+  "platform": "PC",
+  "developer": "FromSoftware",
+  "tahunRilis": 2022,
+  "sudahDimainkan": true
+}
+
+### Tambah Stardew Valley
+POST http://localhost:3001/games
+Content-Type: application/json
+
+{
+  "nama": "Stardew Valley",
+  "genre": "Simulation",
+  "platform": "PC",
+  "developer": "ConcernedApe",
+  "tahunRilis": 2016,
+  "sudahDimainkan": false
+}
+
+### Tambah Hollow Knight
+POST http://localhost:3001/games
+Content-Type: application/json
+
+{
+  "nama": "Hollow Knight",
+  "genre": "Metroidvania",
+  "platform": "PC",
+  "developer": "Team Cherry",
+  "tahunRilis": 2017,
+  "sudahDimainkan": false
+}
+
+### Tambah Terraria
+POST http://localhost:3001/games
+Content-Type: application/json
+
+{
+  "nama": "Terraria",
+  "genre": "Sandbox",
+  "platform": "PC",
+  "developer": "Re-Logic",
+  "tahunRilis": 2011,
+  "sudahDimainkan": false
+}
+
+### Edit Stardew Valley
+PATCH http://localhost:3001/games/4
+Content-Type: application/json
+
+{
+  "genre": "Farming Simulation"
+}

@@ -1,0 +1,20 @@
+{
+  "startedAt": "2026-11-21T18:41:56.226Z",
+  "request": {
+    "method": "GET",
+    "url": "http://localhost:3001/games/1"
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "body": {
+      "id": 1,
+      "nama": "Minecraft",
+      "genre": "Sandbox",
+      "platform": "PC",
+      "developer": "Mojang Studios",
+      "tahunRilis": 2011,
+      "sudahDimainkan": true
+    }
+  }
+}

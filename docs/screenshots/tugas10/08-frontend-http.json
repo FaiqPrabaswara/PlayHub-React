@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-11-21T18:25:09.574Z",
+  "checks": [
+    {
+      "url": "http://localhost:5173/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 633
+    },
+    {
+      "url": "http://localhost:5173/src/main.jsx",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 1637
+    },
+    {
+      "url": "http://localhost:5173/src/App.jsx",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 11832
+    }
+  ],
+  "api": {
+    "status": 200,
+    "allowOrigin": "http://localhost:5173",
+    "count": 6
+  },
+  "visualVerified": false,
+  "reason": "Akses browser dan desktop tidak tersedia; pemeriksaan HTTP tidak membuktikan render UI."
+}

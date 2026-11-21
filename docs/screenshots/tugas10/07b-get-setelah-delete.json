@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-11-21T18:23:32.371Z",
+  "request": {
+    "method": "GET",
+    "url": "http://localhost:3001/games/7"
+  },
+  "response": {
+    "status": 404,
+    "statusText": "Not Found",
+    "allowOrigin": "http://localhost:5173",
+    "body": {
+      "message": "Game tidak ditemukan",
+      "error": "Not Found",
+      "statusCode": 404
+    }
+  }
+}

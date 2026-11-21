@@ -1,0 +1,119 @@
+LAPORAN PENGUJIAN TUGAS 10 PLAYHUB
+PEMBARUAN SCREENSHOT PLAYWRIGHT: 22 November 2026, sekitar 01.42 WIB.
+Playwright 1.65.1 dan Chromium 159.0.8154.6 berhasil dijalankan.
+Sebanyak 14 screenshot PNG asli sekarang tersedia di folder ini.
+Bagian hasil API di bawah merangkum pengujian awal; screenshot CRUD menampilkan arsip
+respons aktual pengujian tersebut dengan label dan waktu yang jelas, bukan request baru.
+
+Tanggal: 22 November 2026, sekitar 01.23–01.25 WIB (Asia/Jakarta).
+Waktu di file JSON menggunakan UTC (akhiran Z).
+
+HASIL AKTUAL
+- PostgreSQL service postgresql-x64-18 berjalan pada port 5432.
+- Koneksi langsung ke database playhub_db berhasil menggunakan pg dan konfigurasi lokal yang tidak dicetak.
+- Data awal: 6 game, yaitu Minecraft, Valorant, Elden Ring, Stardew Valley, Hollow Knight, Terraria.
+- Backend NestJS + Prisma 7 berhasil dibuild dan berjalan pada port 3001.
+- GET /games: 200 OK; seluruh data sama dengan query PostgreSQL.
+- GET /games/1: 200 OK; ID dipilih dari data awal, bukan untuk penambahan/penghapusan game sementara.
+- POST /games: 201 Created. ID hasil POST aktual: 7.
+  Payload: nama="Game Testing Tugas 10", genre="Adventure", platform="PC",
+  developer="Testing Pengweb", tahunRilis=2026, sudahDimainkan=false.
+- PATCH /games/7: 200 OK; genre berubah menjadi "RPG Testing".
+- Query PostgreSQL sesudah PATCH membuktikan data sementara tersimpan.
+- Backend benar-benar dihentikan dan dijalankan ulang: PID 13676 menjadi 17480.
+- GET /games/7 sesudah restart: 200 OK; seluruh field tetap sesuai hasil PATCH.
+- Query PostgreSQL sesudah restart juga membuktikan perubahan tetap tersimpan.
+- DELETE /games/7: 200 OK, memakai ID hasil POST.
+- GET /games/7 setelah DELETE: 404 Not Found.
+- Query akhir tabel games sama persis dengan data awal, termasuk seluruh field keenam game.
+- Frontend React berhasil dibuild. Vite berjalan di http://localhost:5173/.
+- HTTP halaman utama, /src/main.jsx, dan /src/App.jsx: 200.
+- CORS API untuk Origin http://localhost:5173 sesuai.
+
+BUKTI TERSIMPAN
+Folder: docs/screenshots/tugas10/.
+- 01-database-games.json: query langsung, identitas database, dan enam data awal.
+- 02-get-all.json sampai 07-delete-game.json: request, response aktual, status HTTP, waktu.
+- 05b-postgresql-setelah-patch.json dan 06b-postgresql-setelah-restart.json: query langsung data sementara.
+- 07b-get-setelah-delete.json: bukti HTTP 404.
+- 07c-postgresql-setelah-delete.json: enam data utama tetap utuh.
+- 08-frontend-http.json: hasil pemeriksaan HTTP frontend; bukan bukti render visual.
+- hasil-pengujian.json: ringkasan cek, ID aktual, PID dan waktu restart.
+- uji-api.cjs: skrip pengujian aktual, tanpa kredensial di dalam file.
+- requests-manual.http: request untuk pengambilan screenshot manual menggunakan REST Client.
+
+SCREENSHOT ASLI YANG TERSIMPAN: 14
+- 08-frontend-desktop.png: viewport tepat 1440 x 900.
+- 09-frontend-mobile.png: viewport tepat 390 x 844, emulasi mobile Chromium.
+- 08-frontend-desktop-full.png dan 09-frontend-mobile-full.png: seluruh halaman.
+- 08-frontend-desktop-daftar-game.png dan 09-frontend-mobile-daftar-game.png: posisi daftar game.
+- 01-database-games.png: halaman dokumentasi hasil SELECT PostgreSQL langsung pada sesi screenshot.
+- 02-get-all.png dan 03-get-by-id.png: halaman dokumentasi GET aktual pada sesi screenshot.
+- 04-post-game.png, 05-patch-game.png, 06-persistensi-setelah-restart.png,
+  07-delete-game.png, 07b-get-setelah-delete.png: halaman dokumentasi ARSIP respons aktual
+  dari pengujian sebelumnya. Tidak menjalankan ulang POST/PATCH/restart/DELETE pada sesi screenshot.
+Halaman dokumentasi dirender oleh Chromium headless; bukan screenshot Postman atau pgAdmin.
+Manifest hasil, URL, dimensi setiap PNG dan pemeriksaan terdapat di hasil-screenshot-playwright.json.
+Data query/GET baru disimpan pada file *-playwright.json.
+Pemeriksaan frontend desktop dan mobile: HTTP halaman/API 200, enam kartu game termuat,
+tidak ada pageerror, tidak ada pesan gagal mengambil data, dan tidak ada overflow horizontal.
+Screenshot utama diambil pada posisi atas halaman. Gunakan versi -full untuk melihat seluruh game.
+Enam baris PostgreSQL sebelum dan sesudah pengambilan screenshot sama persis.
+
+MASALAH LINGKUNGAN
+- npm.ps1 terhalang execution policy PowerShell; npm.cmd berhasil tanpa mengubah policy.
+- Vite sempat gagal spawn EPERM di sandbox; build dan dev server berhasil di luar sandbox setelah persetujuan.
+- Tidak ditemukan kegagalan pada rangkaian API yang diuji.
+- Pemeriksaan database dilakukan lewat PostgreSQL langsung; Prisma Studio tidak digunakan.
+- Akses desktop native sebelumnya gagal karena native pipe tidak tersedia. Kendala ini
+  berhasil diatasi untuk screenshot menggunakan Playwright headless atas permintaan pengguna.
+- Playwright dan Chromium awalnya belum tersedia. @playwright/test ditambahkan sebagai
+  devDependency root; package.json dan package-lock.json diperbarui.
+- Chromium gagal spawn EPERM dalam sandbox; berhasil di luar sandbox setelah persetujuan.
+
+PENGAMBILAN SCREENSHOT ULANG
+Pastikan backend port 3001 dan frontend port 5173 berjalan, lalu dari root proyek jalankan:
+  node docs/screenshots/tugas10/ambil-screenshot.mjs
+Skrip hanya melakukan GET API dan SELECT database; tidak memutasi data PostgreSQL.
+Skrip tidak menjalankan server aplikasi otomatis, dan menutup browser serta server dokumentasi
+sementara setelah selesai. Source code/logika aplikasi tidak diubah.
+
+PANDUAN MANUAL OPSIONAL (DARI LAPORAN AWAL)
+Tidak ada screenshot wajib yang masih menunggu pengerjaan manual.
+Panduan berikut hanya untuk mengambil ulang bukti CRUD langsung di Postman/pgAdmin,
+jika dosen mensyaratkan tangkapan aplikasi tersebut. Panduan ini tidak dijalankan ulang
+pada sesi Playwright, sesuai permintaan agar data PostgreSQL tidak dihapus/diubah.
+Gunakan Postman atau ekstensi REST Client di VS Code untuk request API.
+Screenshot harus memperlihatkan metode, URL, body request bila ada, body response, dan status HTTP.
+Jalankan ulang POST/PATCH/restart/DELETE secara berurutan saat mengambil screenshot.
+Gunakan ID BARU dari POST ulang; ID 7 dalam pengujian ini sudah dihapus.
+Jangan merekonstruksi bukti POST/PATCH lama dengan memodifikasi tampilan atau data screenshot.
+
+1. 01-database-games.png: di pgAdmin, jalankan SELECT * FROM games ORDER BY id;
+   tampilkan enam baris, nama database playhub_db dan query. Hindari dialog koneksi/kredensial.
+2. 02-get-all.png: GET http://localhost:3001/games, respons 200 dan enam game.
+3. 03-get-by-id.png: GET /games/{id-game-utama-yang-ada}, respons 200.
+4. 04-post-game.png: kirim seluruh field valid seperti payload di atas, tangkap respons 201 dan catat ID baru.
+5. 05-patch-game.png: PATCH /games/{ID-baru}, body {"genre":"RPG Testing"}, respons 200.
+6. 06-persistensi-setelah-restart.png: restart proses backend, lalu GET ID baru; respons 200 dengan genre yang diubah.
+   Proses backend yang ditinggalkan oleh pengujian ini memiliki PID 17480; pastikan PID masih merupakan
+   backend proyek ini sebelum menghentikannya. Jalankan kembali dari folder playhub-backend dengan
+   npm.cmd run start. Untuk restart berikutnya, Ctrl+C lalu jalankan perintah yang sama.
+   Tambahkan 06b-postgresql-setelah-restart.png: query SELECT * FROM games WHERE id = <ID-baru>;
+   tampilkan baris sementara yang masih tersimpan setelah restart.
+7. 07-delete-game.png: DELETE ID baru hasil POST, respons 200.
+   Tambahkan 07b-get-setelah-delete.png: GET ID tersebut mengembalikan 404.
+   Tambahkan 07c-postgresql-setelah-delete.png: query tabel kembali enam game utama.
+8. 08-frontend-desktop.png: buka http://localhost:5173/ di browser desktop setelah game sementara dihapus;
+   pastikan data termuat dan tidak ada pesan gagal mengambil data.
+9. 09-frontend-mobile.png: di DevTools gunakan device toolbar, viewport misalnya 390 x 844,
+   reload dan tangkap tampilan PlayHub. Ini emulasi viewport, bukan pengujian perangkat fisik.
+Simpan seluruh PNG asli ke folder ini dengan nama di atas.
+
+BATAS PERUBAHAN
+Tidak ada source code aplikasi yang diubah oleh pengujian ini.
+Tidak menjalankan migrate reset, db push, seed, git add, commit, atau push.
+Perubahan working tree yang sudah ada dibiarkan.
+Database hanya mengalami POST, PATCH, DELETE pada game sementara milik pengujian.
+Sequence ID PostgreSQL tetap maju secara normal; sequence tidak direset.
+Backend port 3001 dan frontend port 5173 dibiarkan berjalan untuk pemeriksaan manual.

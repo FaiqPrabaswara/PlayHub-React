@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-11-21T18:23:30.094Z",
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3001/games",
+    "body": {
+      "nama": "Game Testing Tugas 10",
+      "genre": "Adventure",
+      "platform": "PC",
+      "developer": "Testing Pengweb",
+      "tahunRilis": 2026,
+      "sudahDimainkan": false
+    }
+  },
+  "response": {
+    "status": 201,
+    "statusText": "Created",
+    "allowOrigin": "http://localhost:5173",
+    "body": {
+      "id": 7,
+      "nama": "Game Testing Tugas 10",
+      "genre": "Adventure",
+      "platform": "PC",
+      "developer": "Testing Pengweb",
+      "tahunRilis": 2026,
+      "sudahDimainkan": false
+    }
+  }
+}

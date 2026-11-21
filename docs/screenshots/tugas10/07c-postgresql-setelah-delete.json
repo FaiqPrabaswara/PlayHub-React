@@ -1,0 +1,62 @@
+{
+  "checkedAt": "2026-11-21T18:23:32.414Z",
+  "sql": "SELECT * FROM games ORDER BY id;",
+  "count": 6,
+  "rows": [
+    {
+      "id": 1,
+      "nama": "Minecraft",
+      "genre": "Sandbox",
+      "platform": "PC",
+      "developer": "Mojang Studios",
+      "tahunRilis": 2011,
+      "sudahDimainkan": true
+    },
+    {
+      "id": 2,
+      "nama": "Valorant",
+      "genre": "FPS",
+      "platform": "PC",
+      "developer": "Riot Games",
+      "tahunRilis": 2020,
+      "sudahDimainkan": true
+    },
+    {
+      "id": 3,
+      "nama": "Elden Ring",
+      "genre": "Action RPG",
+      "platform": "PC",
+      "developer": "FromSoftware",
+      "tahunRilis": 2022,
+      "sudahDimainkan": true
+    },
+    {
+      "id": 4,
+      "nama": "Stardew Valley",
+      "genre": "Farming Simulation",
+      "platform": "PC",
+      "developer": "ConcernedApe",
+      "tahunRilis": 2016,
+      "sudahDimainkan": false
+    },
+    {
+      "id": 5,
+      "nama": "Hollow Knight",
+      "genre": "Metroidvania",
+      "platform": "PC",
+      "developer": "Team Cherry",
+      "tahunRilis": 2017,
+      "sudahDimainkan": false
+    },
+    {
+      "id": 6,
+      "nama": "Terraria",
+      "genre": "Sandbox",
+      "platform": "PC",
+      "developer": "Re-Logic",
+      "tahunRilis": 2011,
+      "sudahDimainkan": false
+    }
+  ],
+  "initialDataUnchanged": true
+}
