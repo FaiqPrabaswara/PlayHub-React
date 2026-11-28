@@ -1,4 +1,79 @@
-# PlayHub — Web Tugas 9 dan Tugas 10
+# PlayHub — Tugas 9, 10, dan 11
+
+## Tugas 11 — JWT Auth dan Keamanan Dasar
+
+Daftarkan akun melalui `http://localhost:5173/register`, lalu login untuk
+mengakses koleksi game. Semua akun yang berhasil login dapat menggunakan CRUD
+pada koleksi yang sama. Tombol **Logout** tersedia di header PlayHub.
+
+### Instalasi dan menjalankan aplikasi
+
+Pengujian menggunakan Node.js 24, PostgreSQL lokal dengan database `playhub_db`,
+dan dua terminal PowerShell dari folder proyek. Pada terminal backend, pertahankan
+`.env` dari Tugas 10 jika sudah ada.
+
+```powershell
+cd playhub-backend
+npm ci
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Isi `DATABASE_URL` di `.env` dengan koneksi pribadi ke `playhub_db`.
+Perintah berikut menyimpan 48 byte acak sebagai `JWT_SECRET` jika variabel itu
+belum terisi. Nilainya hanya ditulis ke file backend lokal.
+
+```powershell
+node -e "const fs=require('node:fs');const s=fs.readFileSync('.env','utf8');if(!require('dotenv').parse(s).JWT_SECRET){const k=require('node:crypto').randomBytes(48).toString('hex');fs.writeFileSync('.env',s.replace(/^JWT_SECRET=.*$/gm,'').trimEnd()+'\nJWT_SECRET='+k+'\n')}"
+npx prisma migrate deploy --config prisma7.config.ts
+npx prisma generate --config prisma7.config.ts
+npm run start:dev
+```
+
+Pada terminal frontend, jalankan perintah berikut lalu buka
+`http://localhost:5173`. Backend menggunakan port 3001.
+
+```powershell
+npm ci
+npm run dev -- --port 5173 --strictPort
+```
+
+### Endpoint
+
+| Metode dan rute | Data yang dikirim | Hasil |
+| --- | --- | --- |
+| `POST /auth/register` | JSON berisi `nama`, `email`, dan `password` | 201 dengan `id`, `nama`, `email`, `createdAt`. Input salah 400, email duplikat 409. |
+| `POST /auth/login` | JSON berisi `email` dan `password` | 200 dengan `accessToken`. Kredensial salah menghasilkan 401. |
+| `GET /games`, `GET /games/:id` | Header `Authorization: Bearer <accessToken>` | 200 dengan daftar atau detail game. |
+| `POST /games`, `PATCH /games/:id`, `DELETE /games/:id` | Header Bearer yang sama. POST dan PATCH menggunakan field game dari Tugas 10. | POST 201, PATCH dan DELETE 200. Semua rute game menghasilkan 401 bila sesi tidak valid. |
+
+### Cara kerja keamanan
+
+Saat **register**, backend merapikan nama dan menyimpan email dalam huruf kecil.
+PostgreSQL menjaga agar satu email hanya dipakai sekali. Password harus memiliki
+minimal 8 karakter dan maksimal 72 byte UTF-8. Huruf beraksen atau emoji bisa
+memakai lebih dari satu byte. **bcrypt** membuat hash dengan salt dan cost 10.
+Saat login, `bcrypt.compare` memeriksa password yang diketik terhadap hash itu.
+
+Jika cocok, **JwtService** menandatangani token yang memuat ID pengguna dan
+berlaku 15 menit. React menyimpannya di memori dan Axios menyertakannya pada
+request game. **AuthGuard** memeriksa tanda tangan serta waktu kedaluwarsa
+sebelum GamesController dijalankan. Logout dan refresh menghapus sesi di
+browser. Saat waktunya habis atau API menjawab 401, React menampilkan login lagi.
+
+**Helmet** mengatur header keamanan, misalnya `X-Content-Type-Options: nosniff`
+agar browser mengikuti tipe konten yang dikirim server. CORS mengizinkan origin
+frontend `http://localhost:5173`. **ValidationPipe** memeriksa DTO dan menolak
+field tambahan. Untuk memitigasi **SQL injection**, service memberikan input ke
+Prisma melalui objek `where` dan `data`. Nilai pengguna diproses sebagai data
+terpisah dari perintah SQL.
+
+### Hasil dan bukti
+
+Build frontend dan backend, tes NestJS, serta pengujian browser dengan akun dummy
+lulus. Enam game utama identik sebelum dan sesudah pengujian. Lihat
+[laporan, daftar file, dan indeks 13 screenshot](docs/screenshots/tugas11/LAPORAN.md).
+
+## Arsip Tugas 9 dan 10
 
 PlayHub menggunakan React + Vite untuk frontend, NestJS untuk REST API, dan
 PostgreSQL melalui Prisma 7 untuk penyimpanan data. Implementasi Tugas 10

@@ -1,130 +1,60 @@
-import { useState, useEffect } from "react";
+import { useCallback, useLayoutEffect, useMemo, useState } from "react";
 import axios from "axios";
-
-import Header from "./components/Header";
-import RingkasanGame from "./components/RingkasanGame";
-import FormTambahGame from "./components/FormTambahGame";
-import DaftarGame from "./components/DaftarGame";
-import KomunitasGame from "./components/KomunitasGame";
-
+import AuthPage from "./components/AuthPage";
+import PlayHub from "./PlayHub";
 import "./App.css";
 
-function App() {
-  const [daftarGame, setDaftarGame] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+const baseURL = "http://localhost:3001";
+const authApi = axios.create({ baseURL });
 
-  useEffect(() => {
-    async function ambilGame() {
-      try {
-        setLoading(true);
-        setError("");
+export default function App() {
+  const [token, setToken] = useState("");
+  const [pesan, setPesan] = useState("");
 
-        const response = await axios.get(
-          "http://localhost:3001/games"
-        );
-
-        setDaftarGame(response.data);
-      } catch (error) {
-        setError("Gagal mengambil data game");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    ambilGame();
+  const keluar = useCallback((pesanBaru) => {
+    setToken("");
+    setPesan(pesanBaru);
+    window.history.replaceState(null, "", "/login");
   }, []);
 
-  async function tambahGame(gameBaru) {
-    try {
-      const response = await axios.post(
-        "http://localhost:3001/games",
-        gameBaru
-      );
-
-      setDaftarGame((dataLama) => [
-        ...dataLama,
-        response.data
-      ]);
-
-      alert("Game berhasil ditambahkan!");
-      return true;
-    } catch (error) {
-      alert("Gagal menambahkan game!");
-      return false;
-    }
+  function masuk(accessToken) {
+    window.history.replaceState(null, "", "/");
+    setPesan("");
+    setToken(accessToken);
   }
 
-  async function editGame(id, dataBaru) {
-    try {
-      const response = await axios.patch(
-        `http://localhost:3001/games/${id}`,
-        dataBaru
-      );
+  const gamesApi = useMemo(() => axios.create({
+    baseURL,
+    headers: { Authorization: `Bearer ${token}` },
+  }), [token]);
 
-      setDaftarGame((dataLama) =>
-        dataLama.map((game) =>
-          game.id === id ? response.data : game
-        )
-      );
-
-      alert("Game berhasil diubah!");
-      return true;
-    } catch (error) {
-      alert("Gagal mengubah game!");
-      return false;
-    }
-  }
-
-  async function hapusGame(id) {
-    const yakin = window.confirm("Yakin ingin menghapus game ini?");
-
-    if (!yakin) {
+  useLayoutEffect(() => {
+    if (!token) {
+      if (window.location.pathname !== "/register") {
+        window.history.replaceState(null, "", "/login");
+      }
       return;
     }
+    let aktif = true;
+    const sesiBerakhir = () => {
+      if (aktif) keluar("Sesi berakhir. Silakan login kembali.");
+    };
+    const interceptor = gamesApi.interceptors.response.use(undefined, (error) => {
+      if (error.response?.status === 401) sesiBerakhir();
+      return Promise.reject(error);
+    });
+    const payload = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const { exp } = JSON.parse(atob(payload));
+    const timer = window.setTimeout(sesiBerakhir, exp * 1000 - Date.now());
+    return () => {
+      aktif = false;
+      window.clearTimeout(timer);
+      gamesApi.interceptors.response.eject(interceptor);
+    };
+  }, [token, gamesApi, keluar]);
 
-    try {
-      await axios.delete(`http://localhost:3001/games/${id}`);
-
-      setDaftarGame((dataLama) =>
-        dataLama.filter((game) => game.id !== id)
-      );
-
-      alert("Game berhasil dihapus!");
-    } catch (error) {
-      alert("Gagal menghapus game!");
-    }
+  if (!token) {
+    return <AuthPage api={authApi} onLogin={masuk} pesanAwal={pesan} />;
   }
-
-  return (
-    <div>
-      <Header />
-
-      <main className="container">
-        <RingkasanGame jumlah={daftarGame.length} />
-
-        <FormTambahGame onTambah={tambahGame} />
-
-        {loading ? (
-          <p>Memuat data game...</p>
-        ) : error ? (
-          <p>{error}</p>
-        ) : (
-          <DaftarGame
-            daftarGame={daftarGame}
-            onHapus={hapusGame}
-            onEdit={editGame}
-          />
-        )}
-
-        <KomunitasGame />
-      </main>
-
-      <footer className="footer">
-        <p>&copy; 2026 PlayHub</p>
-      </footer>
-    </div>
-  );
+  return <PlayHub api={gamesApi} onLogout={() => keluar("Anda sudah logout.")} />;
 }
-
-export default App;

@@ -1,3 +1,18 @@
+.auth-container {
+    width: min(92%, 430px);
+    margin: 36px auto;
+}
+
+.form-game.auth-form {
+    border-top: 4px solid #06B6D4;
+}
+
+.auth-form small { display: block; margin-top: 6px; color: #475569; }
+.auth-form button { width: 100%; background-color: #0E7490; }
+.auth-form button:disabled { opacity: 0.7; cursor: wait; }
+.auth-form a { color: #0E7490; }
+.pesan-sukses { color: #166534; }
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;

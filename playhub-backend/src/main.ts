@@ -2,9 +2,11 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
+import helmet from 'helmet';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.use(helmet());
 
   // Mengizinkan frontend React
   app.enableCors({
@@ -23,4 +25,4 @@ async function bootstrap() {
   await app.listen(3001);
 }
 
-bootstrap();
+void bootstrap();
