@@ -113,6 +113,33 @@ button:hover {
     background-color: #0E7490;
 }
 
+.kontrol-daftar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.kontrol-daftar label {
+    flex: 1 1 220px;
+    color: #334155;
+    font-weight: bold;
+}
+
+.kontrol-daftar input,
+.kontrol-daftar select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 6px;
+    padding: 10px 12px;
+    font: inherit;
+    font-weight: normal;
+    color: #0F172A;
+    background: white;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+}
+
 .daftar-kartu {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

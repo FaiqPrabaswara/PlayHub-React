@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { validasiGame } from "../utils/gameUtils";
 
 function FormTambahGame({ onTambah }) {
     const [nama, setNama] = useState("");
@@ -11,24 +12,16 @@ function FormTambahGame({ onTambah }) {
     async function handleSubmit(event) {
         event.preventDefault();
 
-        if (
-            nama.trim() === "" ||
-            genre.trim() === "" ||
-            platform.trim() === "" ||
-            developer.trim() === "" ||
-            tahunRilis === ""
-        ) {
-            alert("Semua kolom harus diisi!");
+        const game = { nama, genre, platform, developer, tahunRilis, sudahDimainkan };
+        const pesan = validasiGame(game);
+        if (pesan) {
+            alert(pesan);
             return;
         }
 
         const berhasil = await onTambah({
-            nama: nama,
-            genre: genre,
-            platform: platform,
-            developer: developer,
+            ...game,
             tahunRilis: Number(tahunRilis),
-            sudahDimainkan: sudahDimainkan
         });
 
         if (berhasil) {

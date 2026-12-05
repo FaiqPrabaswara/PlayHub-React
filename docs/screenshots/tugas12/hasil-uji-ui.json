@@ -1,0 +1,25 @@
+{
+  "waktu": "2026-12-05T09:54:12.735Z",
+  "chromium": "159.0.8154.6",
+  "lulus": [
+    "Validasi nama, email, minimal 8 karakter, maksimal 72 byte dan field tambahan (400)",
+    "Register dari UI (201), password tepat 72 byte diterima, respons berisi field publik",
+    "Email duplikat termasuk beda kapital ditolak (409), pesan register tampil",
+    "Hash bcrypt di PostgreSQL cocok dengan password dummy, cost 10",
+    "Password salah dan password yang melebihi 72 byte ditolak (401), pesan login tampil",
+    "Login dari UI (200), signature accessToken valid dan masa berlaku 900 detik",
+    "Panel Network Chromium menampilkan Authorization Bearer pada GET /games (200)",
+    "Seluruh rute games terproteksi, token invalid dan kedaluwarsa ditolak (401)",
+    "GET dengan Bearer asli (200) berisi enam game, header Helmet dan CORS sesuai",
+    "Debounce membatalkan kata lama, enam kartu pada 299 ms, hanya Minecraft pada 300 ms",
+    "Pencarian kapital dan spasi, kombinasi tanpa hasil, kedua filter dan reset semua sesuai PostgreSQL",
+    "POST (201), GET detail (200), PATCH (200), DELETE (200), GET setelah hapus (404)",
+    "Logout membersihkan sesi dan menampilkan login",
+    "Mobile 390 px, login ulang setelah refresh dan kembali ke login saat timer JWT berakhir",
+    "Respons 401 asli pada request Axios mengembalikan pengguna ke login",
+    "Enam baris game sama persis dengan kondisi awal"
+  ],
+  "sidikJariAwal": "bcfcf147cb550d087c14273ba83ab5f8dd2b2387ed46e78d00cd85f079fb2c1a",
+  "anggotaKomunitasTampil": 10,
+  "sidikJariAkhir": "bcfcf147cb550d087c14273ba83ab5f8dd2b2387ed46e78d00cd85f079fb2c1a"
+}

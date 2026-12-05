@@ -1,4 +1,61 @@
-# PlayHub — Tugas 9, 10, dan 11
+# PlayHub — Tugas 9 sampai 12
+
+## Tugas 12 — Testing dan optimisasi performa
+
+PlayHub adalah aplikasi koleksi game berbasis React, Vite, NestJS dan PostgreSQL.
+Setelah login, pengguna dapat mencari nama game, menyaring status dimainkan,
+serta menambah, mengedit, dan menghapus game. Pencarian dan filter ditambahkan
+pada Tugas 12. Ringkasan tetap menghitung seluruh koleksi.
+
+### Fungsi dan unit test
+
+| Fungsi | Kontrak | Skenario yang lulus |
+| --- | --- | --- |
+| `cariGame(daftarGame, kata)` | Menerima array game dan teks. Menghasilkan array berisi nama yang memuat kata tersebut, sesuai urutan asal. Kapital dan spasi tepi diabaikan. Input tetap utuh. | Potongan nama, kapital dengan spasi, tanpa kecocokan, kata kosong menampilkan semua. **4/4** |
+| `filterStatus(daftarGame, status)` | Menerima array game dan pilihan `semua`, `sudah`, atau `belum`. Menghasilkan game dengan status yang dipilih. Pilihan asing atau hasil tanpa kecocokan menghasilkan array kosong. Input tetap utuh. | Sudah, belum, semua, tanpa kecocokan, pilihan asing. **5/5** |
+| `validasiGame(game)` | Menerima objek form. Menghasilkan string kosong jika valid, atau pesan kesalahan pertama. Form membutuhkan empat kolom teks, nama minimal tiga karakter, tahun bulat ≥ 1950 (angka atau teks angka), serta status boolean. Fungsi tidak mengubah data atau memanggil API. | Form valid, tahun 1950 dan status false, genre berisi spasi, nama pendek, tahun 1949, pecahan, teks nonangka, array, serta status berupa teks. **9/9** |
+
+Jalankan dari root proyek dengan Node.js 24 dan dependensi dari lockfile.
+
+```bash
+npm ci
+npm test
+npm run test:watch
+```
+
+`npm test` menjalankan Vitest sekali. `test:watch` mengulang tes saat kode berubah.
+Hasil pada 5 Desember 2026 adalah **18/18 lulus**. Build frontend dan backend,
+tiga unit test backend dan satu tes e2e backend juga lulus.
+
+### Lighthouse dan perubahan frontend
+
+Median tiga audit navigasi per versi pada build produksi, Chromium desktop
+1440 × 900. Setiap audit mencakup login asli sampai enam kartu koleksi tampil.
+
+| Metrik | Tugas 11 | Tugas 12 |
+| --- | ---: | ---: |
+| Performance | 100/100 | 100/100 |
+| FCP | 331,35 ms | 330,19 ms |
+| LCP | 331,35 ms | 330,19 ms |
+| TBT | 0 ms | 0 ms |
+| CLS | 0 | 0 |
+| Speed Index | 331,35 ms | 330,19 ms |
+
+Lighthouse menyarankan mengurangi JavaScript yang belum digunakan (estimasi
+44 KiB), memperpendek rantai permintaan jaringan, dan mengurangi CSS yang
+menahan render awal. Rincian tersedia di [laporan awal asli](docs/screenshots/tugas12/lighthouse/before-1.html).
+
+- **Debounce 300 ms** membuat teks langsung tampil di input. Daftar diperbarui setelah pengguna berhenti mengetik selama 300 ms.
+- **useMemo** menyimpan hasil pencarian dan filter selama daftar dari API, kata yang sudah melewati debounce, dan pilihan status tetap sama. Perubahan status atau hasil CRUD langsung memperbarui daftar.
+
+Skor tetap 100. Selisih median sekitar 1,16 ms berada dalam rentang variasi
+pengukuran. Dengan enam game, manfaat yang teruji terlihat saat mengetik.
+Pada uji browser, timer lama dibatalkan, enam kartu masih tampil pada 299 ms,
+dan hanya Minecraft yang tampil pada 300 ms.
+
+[Laporan lengkap dan indeks 9 screenshot](docs/screenshots/tugas12/LAPORAN.md) ·
+[Laporan Lighthouse sesudah](docs/screenshots/tugas12/lighthouse/after-2.html) ·
+[Hasil uji UI dan integritas data](docs/screenshots/tugas12/hasil-uji-ui.json)
 
 ## Tugas 11 — JWT Auth dan Keamanan Dasar
 
