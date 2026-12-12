@@ -1,91 +1,67 @@
 import { useState } from "react";
+import AiGameComposer from "./AiGameComposer";
 import { validasiGame } from "../utils/gameUtils";
 
-function FormTambahGame({ onTambah }) {
-    const [nama, setNama] = useState("");
-    const [genre, setGenre] = useState("");
-    const [platform, setPlatform] = useState("");
-    const [developer, setDeveloper] = useState("");
-    const [tahunRilis, setTahunRilis] = useState("");
-    const [sudahDimainkan, setSudahDimainkan] = useState(false);
+const kosong = { nama: "", genre: "", platform: "", developer: "", tahunRilis: "", sudahDimainkan: false };
+const kolomTeks = { nama: "Nama Game", genre: "Genre", platform: "Platform", developer: "Developer" };
+
+function FormTambahGame({ api, onTambah }) {
+    const [game, setGame] = useState(kosong);
+    const [memproses, setMemproses] = useState(false);
+    const [menyimpan, setMenyimpan] = useState(false);
+    const [versiComposer, setVersiComposer] = useState(0);
+
+    function ubah(kolom, nilai) {
+        setGame(data => ({ ...data, [kolom]: nilai }));
+    }
 
     async function handleSubmit(event) {
         event.preventDefault();
-
-        const game = { nama, genre, platform, developer, tahunRilis, sudahDimainkan };
         const pesan = validasiGame(game);
         if (pesan) {
             alert(pesan);
             return;
         }
 
-        const berhasil = await onTambah({
-            ...game,
-            tahunRilis: Number(tahunRilis),
-        });
-
-        if (berhasil) {
-            setNama("");
-            setGenre("");
-            setPlatform("");
-            setDeveloper("");
-            setTahunRilis("");
-            setSudahDimainkan(false);
+        setMenyimpan(true);
+        try {
+            const berhasil = await onTambah({ ...game, tahunRilis: Number(game.tahunRilis) });
+            if (berhasil) {
+                setGame(kosong);
+                setVersiComposer(versi => versi + 1);
+            }
+        } finally {
+            setMenyimpan(false);
         }
     }
 
     return (
-        <div className="form-game">
-            <h2>Tambah Game</h2>
-
-            <form onSubmit={handleSubmit}>
-                <label>Nama Game</label>
-                <input
-                    type="text"
-                    value={nama}
-                    onChange={(event) => setNama(event.target.value)}
-                />
-
-                <label>Genre</label>
-                <input
-                    type="text"
-                    value={genre}
-                    onChange={(event) => setGenre(event.target.value)}
-                />
-
-                <label>Platform</label>
-                <input
-                    type="text"
-                    value={platform}
-                    onChange={(event) => setPlatform(event.target.value)}
-                />
-
-                <label>Developer</label>
-                <input
-                    type="text"
-                    value={developer}
-                    onChange={(event) => setDeveloper(event.target.value)}
-                />
-
-                <label>Tahun Rilis</label>
-                <input
-                    type="number"
-                    min="1950"
-                    value={tahunRilis}
-                    onChange={(event) => setTahunRilis(event.target.value)}
-                    required
-                />
-
-                <label>Sudah Dimainkan</label>
-                <input
-                    type="checkbox"
-                    checked={sudahDimainkan}
-                    onChange={(event) => setSudahDimainkan(event.target.checked)}
-                />
-
-                <button type="submit">Tambah Game</button>
-            </form>
-        </div>
+        <>
+            <AiGameComposer key={versiComposer} api={api} onDraft={setGame} disabled={menyimpan}
+                loading={memproses} setLoading={setMemproses} />
+            <section className="form-game" aria-labelledby="tambah-title">
+                <h2 id="tambah-title">Tambah Game</h2>
+                <form onSubmit={handleSubmit}>
+                    <fieldset className="kolom-game" disabled={memproses || menyimpan}>
+                        {Object.entries(kolomTeks).map(([kolom, label]) => (
+                            <label key={kolom}>{label}
+                                <input type="text" value={game[kolom]} required
+                                    onChange={event => ubah(kolom, event.target.value)} />
+                            </label>
+                        ))}
+                        <label>Tahun Rilis
+                            <input type="number" min="1950" max="2147483647" required
+                                value={game.tahunRilis ?? ""} onChange={event => ubah("tahunRilis", event.target.value)} />
+                        </label>
+                        <label>Sudah Dimainkan
+                            <input type="checkbox" checked={game.sudahDimainkan}
+                                onChange={event => ubah("sudahDimainkan", event.target.checked)} />
+                        </label>
+                        <button type="submit">Tambah Game</button>
+                    </fieldset>
+                </form>
+            </section>
+        </>
     );
 }
 

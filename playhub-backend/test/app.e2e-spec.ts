@@ -2,6 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { App } from 'supertest/types';
+import { AiService } from '../src/ai/ai.service';
 import { AppModule } from './../src/app.module';
 
 describe('AppController (e2e)', () => {
@@ -21,6 +22,17 @@ describe('AppController (e2e)', () => {
       .get('/')
       .expect(200)
       .expect('Hello World!');
+  });
+
+  it('menolak permintaan AI tanpa JWT sebelum memanggil AiService', async () => {
+    const parseGame = jest.spyOn(app.get(AiService), 'parseGame').mockResolvedValue({
+      nama: '', genre: '', platform: '', developer: '', tahunRilis: null, sudahDimainkan: false,
+    });
+    await request(app.getHttpServer())
+      .post('/ai/parse-game')
+      .send({ text: 'Game contoh' })
+      .expect(401);
+    expect(parseGame).not.toHaveBeenCalled();
   });
 
   afterEach(async () => {

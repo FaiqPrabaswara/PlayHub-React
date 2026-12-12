@@ -26,6 +26,7 @@ export function validasiGame(game) {
         !Number.isInteger(tahun) || tahun < 1950) {
         return "Tahun rilis harus berupa bilangan bulat minimal 1950!";
     }
+    if (tahun > 2147483647) return "Tahun rilis melebihi batas penyimpanan.";
     if (typeof game.sudahDimainkan !== "boolean") return "Status dimainkan tidak valid!";
     return "";
 }

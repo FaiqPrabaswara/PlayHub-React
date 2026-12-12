@@ -270,3 +270,56 @@ button:hover {
         padding: 18px;
     }
 }
+
+.ai-composer {
+    border-top: 4px solid #06B6D4;
+}
+
+.ai-composer textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    resize: vertical;
+    font: inherit;
+    line-height: 1.5;
+    color: #0F172A;
+    background: #F8FAFC;
+    border: 1px solid #94A3B8;
+    border-radius: 6px;
+}
+
+.ai-composer textarea:focus-visible {
+    outline: 2px solid #0E7490;
+}
+
+.ai-composer button {
+    background: #0E7490;
+}
+
+.ai-composer p {
+    line-height: 1.5;
+    margin-bottom: 0;
+    color: #475569;
+}
+
+.form-game button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.form-game label > input {
+    display: block;
+    margin-top: 6px;
+}
+
+.form-game label > input[type="checkbox"] {
+    width: auto;
+    accent-color: #0E7490;
+}
+
+.kolom-game {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}

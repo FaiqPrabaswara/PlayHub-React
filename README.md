@@ -429,3 +429,13 @@ respons error, frontend, dan resource NestJS. Daftar file tersedia pada indeks
 tersebut. Tidak ada screenshot baru yang dibuat atau pengujian API/UI yang
 dijalankan ulang selama penyiapan repository ini. Contoh request tersedia di
 [`playhub-backend/requests.http`](playhub-backend/requests.http).
+
+## Web Tugas 13 — AI Game Composer
+
+Setelah login, tulis deskripsi game lalu pilih **Isi Form dengan AI**. Periksa enam kolom yang terisi, lengkapi data yang kosong, lalu pilih **Tambah Game** untuk menyimpannya ke PostgreSQL.
+
+React mengakses `POST /ai/parse-game` melalui klien Axios yang sudah menyertakan JWT. NestJS membaca `AI_API_KEY`, `AI_API_URL` (endpoint Chat Completions Groq), dan `AI_MODEL` dari `playhub-backend/.env` melalui ConfigService. Model yang diuji adalah `openai/gpt-oss-20b`. Contoh nama variabel tersedia di [template konfigurasi backend](playhub-backend/.env.example).
+
+Dari root, jalankan `npm test` dan `npm run build` untuk frontend. Dari direktori `playhub-backend`, jalankan `npm test -- --runInBand`, `npm run test:e2e -- --runInBand`, dan `npm run build`. Untuk mengulang uji browser setelah build, jalankan `node docs/screenshots/tugas13/uji.mjs` dari root dengan PostgreSQL aktif dan port 3001, 5173, serta 3013 tersedia.
+
+[Rancangan arsitektur](docs/screenshots/tugas13/RANCANGAN.md) · [Laporan pengujian dan 13 screenshot](docs/screenshots/tugas13/LAPORAN.md)

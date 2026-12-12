@@ -1,6 +1,7 @@
 import {
   IsString,
-  IsNumber,
+  IsInt,
+  Max,
   IsBoolean,
   IsNotEmpty,
   MinLength,
@@ -25,7 +26,8 @@ export class CreateGameDto {
   @IsNotEmpty()
   developer: string;
 
-  @IsNumber()
+  @IsInt()
+  @Max(2147483647)
   @Min(1950)
   tahunRilis: number;
 

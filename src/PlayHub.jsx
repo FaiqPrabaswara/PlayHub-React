@@ -92,7 +92,7 @@ function PlayHub({ api, onLogout }) {
       <main className="container">
         <RingkasanGame jumlah={daftarGame.length} />
 
-        <FormTambahGame onTambah={tambahGame} />
+        <FormTambahGame api={api} onTambah={tambahGame} />
 
         {loading ? (
           <p>Memuat data game...</p>

@@ -139,6 +139,10 @@ describe("validasiGame", () => {
         expect(pesan).toBe("Tahun rilis harus berupa bilangan bulat minimal 1950!");
     });
 
+    it("menolak tahun di luar kapasitas kolom PostgreSQL", () => {
+        expect(validasiGame({ ...minecraft, tahunRilis: 2147483648 })).toBe("Tahun rilis melebihi batas penyimpanan.");
+    });
+
     it("menolak status berupa teks", () => {
         // Arrange
         const game = { ...minecraft, sudahDimainkan: "false" };
