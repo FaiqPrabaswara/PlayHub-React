@@ -1,9 +1,11 @@
 # PlayHub — Tugas 9 sampai 14
 
-## Tugas 14 — Persiapan deployment
+## Tugas 14 — Dua project Vercel
 
-[Audit dan panduan konfigurasi](docs/screenshots/tugas14/AUDIT.md) mencakup
-Vercel, Render, Neon, Prisma 7 dan Groq. Untuk pengembangan lokal, gunakan
+Gunakan [panduan Vercel](docs/screenshots/tugas14/VERCEL.md) untuk frontend
+Vite di root dan backend NestJS di `playhub-backend`. Lihat juga
+[hasil migrasi Neon](docs/screenshots/tugas14/MIGRASI.md) dan
+[audit awal](docs/screenshots/tugas14/AUDIT.md). Untuk pengembangan lokal, gunakan
 [`.env.example`](.env.example) di root dan [template backend](playhub-backend/.env.example)
 sebagai acuan. Pertahankan file `.env` pribadi yang sudah ada.
 

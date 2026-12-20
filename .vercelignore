@@ -1,4 +1,8 @@
 playhub-backend/
 docs/
+render.yaml
+dist/
+coverage/
+node_modules/
 .env
 .env.*

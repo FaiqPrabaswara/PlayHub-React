@@ -36,6 +36,7 @@ coverage/
 *.tsbuildinfo
 
 # Local automation output and tooling
+.vercel/
 playwright-report/
 test-results/
 .agents/

@@ -2,6 +2,8 @@
 
 **20 Desember 2026 · Tahap 1 · Pengujian lokal**
 
+> Pembaruan Tugas 14 — Bagian Render di bawah ini mencatat rencana awal. Konfigurasi saat ini memakai [dua project Vercel](VERCEL.md). Hasil migrasi database tercatat di [MIGRASI.md](MIGRASI.md).
+
 Konfigurasi disiapkan untuk React di Vercel, NestJS di Render dan PostgreSQL di Neon. Belum ada deployment, koneksi ke Neon, migrasi pada database pengguna, atau perubahan kredensial. Pengujian yang menulis data menggunakan database sementara di memori.
 
 ## 1. Struktur dan kondisi awal

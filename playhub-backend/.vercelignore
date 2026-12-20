@@ -1,0 +1,17 @@
+.env
+.env.*
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+generated/
+src/generated/prisma/
+test/
+src/**/*.spec.ts
+src/ai/tp-check.ts
+src/ai/dto/suggest-priority.dto.ts
+requests.http
+.agents/
+.claude/
+.windsurf/
