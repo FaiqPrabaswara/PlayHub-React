@@ -9,11 +9,11 @@ import {
   ParseIntPipe,
   UseGuards,
 } from '@nestjs/common';
-import { AuthGuard } from '../auth/auth.guard';
+import { AuthGuard } from '../auth/auth.guard.js';
 
-import { GamesService } from './games.service';
-import { CreateGameDto } from './dto/create-game.dto';
-import { UpdateGameDto } from './dto/update-game.dto';
+import { GamesService } from './games.service.js';
+import { CreateGameDto } from './dto/create-game.dto.js';
+import { UpdateGameDto } from './dto/update-game.dto.js';
 
 @Controller('games')
 @UseGuards(AuthGuard)

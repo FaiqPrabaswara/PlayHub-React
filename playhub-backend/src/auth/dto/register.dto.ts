@@ -1,6 +1,6 @@
 import { Transform } from 'class-transformer';
 import { IsByteLength, IsNotEmpty, IsString, MinLength } from 'class-validator';
-import { LoginDto } from './login.dto';
+import { LoginDto } from './login.dto.js';
 
 export class RegisterDto extends LoginDto {
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)

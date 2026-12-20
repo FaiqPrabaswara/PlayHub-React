@@ -1,6 +1,7 @@
+import { jest } from '@jest/globals';
 import { BadGatewayException, GatewayTimeoutException, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { AiService, normalize } from './ai.service';
+import { AiService, normalize } from './ai.service.js';
 
 const draft = {
   nama: 'Hades', genre: 'Roguelike', platform: 'PC', developer: 'Supergiant Games',

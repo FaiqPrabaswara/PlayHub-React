@@ -4,9 +4,9 @@ import {
   ConflictException,
 } from '@nestjs/common';
 
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateGameDto } from './dto/create-game.dto';
-import { UpdateGameDto } from './dto/update-game.dto';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateGameDto } from './dto/create-game.dto.js';
+import { UpdateGameDto } from './dto/update-game.dto.js';
 
 @Injectable()
 export class GamesService {

@@ -1,9 +1,10 @@
+import { jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { App } from 'supertest/types';
-import { AiService } from '../src/ai/ai.service';
-import { AppModule } from './../src/app.module';
+import { AiService } from '../src/ai/ai.service.js';
+import { AppModule } from './../src/app.module.js';
 
 describe('AppController (e2e)', () => {
   let app: INestApplication<App>;
@@ -22,6 +23,10 @@ describe('AppController (e2e)', () => {
       .get('/')
       .expect(200)
       .expect('Hello World!');
+  });
+
+  it('menolak GET /games tanpa JWT', () => {
+    return request(app.getHttpServer()).get('/games').expect(401);
   });
 
   it('menolak permintaan AI tanpa JWT sebelum memanggil AiService', async () => {

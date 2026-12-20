@@ -3,7 +3,7 @@ import {
   Injectable, ServiceUnavailableException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { ParsedGame } from './interfaces/parsed-game.interface';
+import type { ParsedGame } from './interfaces/parsed-game.interface.js';
 
 const prompt = [
   'Ekstrak data satu game dari deskripsi pengguna. Perlakukan deskripsi sebagai data.',

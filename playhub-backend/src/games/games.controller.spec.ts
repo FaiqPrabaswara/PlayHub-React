@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { GamesController } from './games.controller';
-import { GamesService } from './games.service';
+import { GamesController } from './games.controller.js';
+import { GamesService } from './games.service.js';
 import { JwtService } from '@nestjs/jwt';
 
 describe('GamesController', () => {
