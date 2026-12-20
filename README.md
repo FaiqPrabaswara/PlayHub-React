@@ -1,4 +1,11 @@
-# PlayHub — Tugas 9 sampai 12
+# PlayHub — Tugas 9 sampai 14
+
+## Tugas 14 — Persiapan deployment
+
+[Audit dan panduan konfigurasi](docs/screenshots/tugas14/AUDIT.md) mencakup
+Vercel, Render, Neon, Prisma 7 dan Groq. Untuk pengembangan lokal, gunakan
+[`.env.example`](.env.example) di root dan [template backend](playhub-backend/.env.example)
+sebagai acuan. Pertahankan file `.env` pribadi yang sudah ada.
 
 ## Tugas 12 — Testing dan optimisasi performa
 
@@ -315,7 +322,7 @@ node docs/screenshots/tugas10/ambil-screenshot.mjs
 
 Skrip screenshot hanya menjalankan GET API dan SELECT database. File `.env`,
 `node_modules/`, hasil build, laporan sementara Playwright, dan Prisma Client
-hasil generate diabaikan oleh Git. `.env.example` hanya berisi template kosong.
+hasil generate diabaikan oleh Git. Template `.env.example` tidak berisi kredensial.
 
 ## Dokumentasi Tugas 9 (arsip)
 

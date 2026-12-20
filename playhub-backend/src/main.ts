@@ -1,6 +1,7 @@
 
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { AppModule } from './app.module';
 import helmet from 'helmet';
 
@@ -8,10 +9,16 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.use(helmet());
 
-  // Mengizinkan frontend React
-  app.enableCors({
-    origin: 'http://localhost:5173',
-  });
+  const config = app.get(ConfigService);
+  const port = Number(config.get<string>('PORT')?.trim() || '3001');
+  const origin = config.get<string>('CORS_ORIGIN')?.trim() || 'http://localhost:5173';
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error('PORT harus berupa bilangan bulat antara 1 dan 65535.');
+  }
+  if (!/^https?:\/\//.test(origin) || !URL.canParse(origin) || new URL(origin).origin !== origin) {
+    throw new Error('CORS_ORIGIN harus satu origin HTTP/HTTPS tanpa path atau garis miring akhir.');
+  }
+  app.enableCors({ origin });
 
   // Validasi data
   app.useGlobalPipes(
@@ -22,7 +29,7 @@ async function bootstrap() {
     }),
   );
 
-  await app.listen(3001);
+  await app.listen(port, '0.0.0.0');
 }
 
 void bootstrap();

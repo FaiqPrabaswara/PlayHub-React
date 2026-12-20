@@ -4,7 +4,7 @@ import AuthPage from "./components/AuthPage";
 import PlayHub from "./PlayHub";
 import "./App.css";
 
-const baseURL = "http://localhost:3001";
+const baseURL = import.meta.env.VITE_API_URL?.trim() || "http://localhost:3001";
 const authApi = axios.create({ baseURL });
 
 export default function App() {

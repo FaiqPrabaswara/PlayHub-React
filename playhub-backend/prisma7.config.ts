@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { defineConfig, env } from 'prisma/config';
+import { defineConfig } from 'prisma/config';
 
 export default defineConfig({
   schema: 'prisma/schema.prisma',
@@ -7,6 +7,7 @@ export default defineConfig({
     path: 'prisma/migrations',
   },
   datasource: {
-    url: env('DATABASE_URL'),
+    // CLI memakai koneksi langsung Neon. PostgreSQL lokal cukup dengan DATABASE_URL.
+    url: process.env.DIRECT_URL?.trim() || process.env.DATABASE_URL || '',
   },
 });
